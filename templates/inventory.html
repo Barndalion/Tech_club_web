@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="icon" type="image/png" href="static/favicon.png">
+        <title>Voorhees Tech Club Inventory</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="A brief description of your web page for search engines.">
+        <style>
+            body {
+                margin: 0;
+                padding: 20px;
+                min-height: 100vh;
+                font-family: Arial, sans-serif;
+                background-color: #f5f5f5;
+            }
+
+            header {
+                position: fixed;
+                top: 20px;
+                left: 20px;
+                z-index: 1000;
+            }
+
+            header a {
+                display: inline-block;
+                padding: 12px 20px;
+                background-color: #e74c3c;
+                color: white;
+                border: none;
+                border-radius: 50px;
+                cursor: pointer;
+                text-decoration: none;
+                font-size: 20px;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+                transition: all 0.3s ease;
+            }
+
+            header a:hover {
+                background-color: #c0392b;
+                transform: translateX(-5px);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            }
+
+            /* Container for inventory items */
+            body {
+                padding-top: 60px; /* Space for fixed header */
+                display: flex;
+                flex-wrap: wrap;
+                gap: 20px;
+                justify-content: center;
+                align-items: flex-start;
+            }
+
+            ul {
+                list-style: none;
+                padding: 20px;
+                margin: 0;
+                background-color: white;
+                border-radius: 10px;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+                width: 300px;
+                transition: transform 0.2s ease;
+            }
+
+            ul:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            }
+
+            ul img {
+                width: 300px;
+                height: 300px;
+                object-fit: cover;
+                border-radius: 8px;
+                margin-bottom: 15px;
+            }
+            header a {
+                padding: 8px 16px;
+                background-color: red;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                text-decoration: none;
+                text-align: center;
+            }
+            header a:hover{
+
+                background-color: blue;
+            }
+
+            li {
+                margin: 10px 0;
+                padding: 5px 0;
+                border-bottom: 1px solid #eee;
+                font-size: 1.1rem;
+                color: #333;
+            }
+
+            li:last-child {
+                border-bottom: none;
+            }
+
+            /* Style for different information types */
+            li:nth-child(1) { /* Name */
+                font-weight: bold;
+                font-size: 1.2rem;
+                color: #2c3e50;
+            }
+
+            li:nth-child(2) { /* Amount */
+                color: #e74c3c;
+            }
+
+            li:nth-child(3) { /* Location */
+                color: #27ae60;
+            }
+
+            li:nth-child(4) { /* Comment */
+                font-style: italic;
+                color: #7f8c8d;
+            }
+
+            @media (max-width: 768px) {
+                body {
+                    padding: 10px;
+                }
+                
+                ul {
+                    width: 100%;
+                    max-width: 300px;
+                }
+            }
+        </style>
+    </head>
+    <header>
+        <a href="{{url_for('index')}}">⟵</a>
+    </header>
+    <body>
+        {% for item in info %}
+            <ul>
+                <img src="{{item[0]}}" width="300" height="300">
+                <li>Name: {{ item[1][1] }}</li>
+                <li>Amount: {{ item[1][2] }}</li>
+                <li>Location: Drawer {{ item[1][0] }}</li>
+                <li>Comment: {{ item[1][3] }}</li>
+            </ul>
+        {% endfor %}
+    </body>
+</html>

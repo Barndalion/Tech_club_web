@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="icon" type="image/png" href="/static/favicon.png">
+        <title>Voorhees Tech Club Inventory</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="A brief description of your web page for search engines.">
+        <style>
+            :root{
+                --bg: #0f172a;
+                --card: rgba(255,255,255,0.98);
+                --muted: #6b7280;
+                --accent: #2563eb;
+                --danger: #ef4444;
+            }
+
+            html,body{
+                height:100%;
+                margin:0;
+            }
+
+            body{
+                font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+                background: linear-gradient(180deg,#071024 0%, #0b1220 60%);
+                color: #0b1220;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                padding:32px;
+            }
+
+            /* Centered card */
+            form#remove{
+                width:100%;
+                max-width:540px;
+                background: var(--card);
+                border-radius:12px;
+                padding:28px 30px;
+                box-shadow: 0 10px 30px rgba(2,6,23,0.4);
+                display:flex;
+                flex-direction:column;
+                gap:14px;
+                align-items:stretch;
+            }
+
+            form#remove h1{
+                margin:0;
+                font-size:1.4rem;
+                color:#0f172a;
+                text-align:center;
+            }
+
+            form#remove label{
+                font-size:0.95rem;
+                color:var(--muted);
+                margin-bottom:6px;
+            }
+
+            form#remove input[type="text"]{
+                padding:10px 12px;
+                border:1px solid #e6e9ee;
+                border-radius:8px;
+                font-size:1rem;
+            }
+
+            form#remove input[type="text"]:focus{
+                outline:none;
+                border-color:var(--accent);
+                box-shadow:0 0 0 4px rgba(37,99,235,0.08);
+            }
+
+            form#remove button{
+                margin-top:6px;
+                align-self:center;
+                padding:10px 18px;
+                border-radius:8px;
+                border:none;
+                background:var(--accent);
+                color:white;
+                font-weight:600;
+                cursor:pointer;
+                box-shadow:0 8px 20px rgba(37,99,235,0.18);
+                transition:transform .12s ease, box-shadow .12s ease;
+            }
+
+            form#remove button:hover{ transform: translateY(-2px); box-shadow:0 12px 30px rgba(37,99,235,0.2); }
+
+            /* message area (rendered by template as {{ msg }}) */
+            .message{
+                margin-top:8px;
+                padding:10px 12px;
+                border-radius:8px;
+                background:#f1f5f9;
+                color:#0b1220;
+                font-size:0.95rem;
+                text-align:center;
+            }
+
+            .message.error{ background:#fff1f2; color:var(--danger); border:1px solid #fecaca; }
+
+            @media (max-width:520px){
+                body{ padding:18px; }
+                form#remove{ padding:18px; }
+            }
+        </style>
+    </head>
+    <header>
+        <a href="{{url_for('index')}}">⟵</a>
+    </header>
+
+    <body>
+        <form action="/remove" method="POST" id="remove">
+            <h1>Remove Item</h1>
+            <label for="name">Name of item to Remove</label>
+            <input type="text" id="name" name="name" placeholder="e.g. HDMI Adapter" required>
+            <button type="submit">Remove</button>
+            {% if msg %}
+            <div class="message">{{ msg }}</div>
+            {% endif %}
+        </form>
+    </body>
+</html>
